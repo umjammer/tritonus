@@ -36,7 +36,7 @@ All modules are implemented in jna or pure Java.
 | aos           |   ✅    |                    |                         |                                                         |
 | saol          |   🚧   |                    |                         |                                                         |
 | test          |   🚧   |                    |                         |                                                         |
-| timidity      |   ✅   |     `----D---`     | jep454                  | [timidity41](https://github.com/starg2/timidity41)    |
+| timidity      |   ✅   |     `----D---`     | jep454                  | [timidity41](https://github.com/umjammer/timidity41)    |
 
 <sub>[1] R: reader, W: writer, C: converter, M: mixer device, D: midi driver, I: midi reader, O: midi writer, B: sound bank SPI</sub><br/>
 
@@ -98,7 +98,7 @@ Version 2.0. See the file [LICENSE](LICENSE) for details.
 ## TODO
 
 * ~~deploy to bintray via github actions~~
-* timidity (lost by disk crash)
+* ~~timidity (lost by disk crash)~~
 * ~~use jna instead of jni~~
   * sub modules for linux only 
 * make logging use lazy evaluation
