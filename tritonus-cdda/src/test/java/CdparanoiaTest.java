@@ -12,7 +12,7 @@ import org.tritonus.lowlevel.cdda.cdparanoia.Cdparanoia;
  */
 public class CdparanoiaTest {
 
-    public static void main(String[] args) throws Exception {
+    static void main(String[] args) throws Exception {
         String device = "/dev/cdrom";
         boolean tocOnly = true;
         int track = 0;

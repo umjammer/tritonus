@@ -27,8 +27,8 @@ public class TemplateSemanticsCheck extends IOTCommonSemanticsCheck {
             WidthAndRate.RATE_OPARRAY,
     };
 
-    private VariableTable globalVariableTable;
-    private VariableTable localVariableTable;
+    private final VariableTable globalVariableTable;
+    private final VariableTable localVariableTable;
 
     public TemplateSemanticsCheck(VariableTable globalVariableTable,
                                   VariableTable localVariableTable,

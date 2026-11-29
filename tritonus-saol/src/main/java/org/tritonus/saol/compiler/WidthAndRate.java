@@ -33,8 +33,8 @@ public class WidthAndRate {
     public static final int RATE_TABLE = 5;
     public static final int RATE_OPARRAY = 6;
 
-    private int width;
-    private int rate;
+    private final int width;
+    private final int rate;
 
     public WidthAndRate(int width, int rate) {
         this.width = width;

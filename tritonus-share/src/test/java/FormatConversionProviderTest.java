@@ -31,7 +31,7 @@ public class FormatConversionProviderTest {
             1, 2,
     };
 
-    public static void main(String[] args) throws Exception {
+    static void main(String[] args) throws Exception {
         String providerClassName = args[0];
         FormatConversionProvider provider = getProvider(providerClassName);
 

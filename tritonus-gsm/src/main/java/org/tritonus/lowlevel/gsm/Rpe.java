@@ -32,7 +32,7 @@ public class Rpe {
     private static final int DECODE = 1;
 
     /** signal [0..39] OUT */
-    private short[] x = new short[40];
+    private final short[] x = new short[40];
 
     /**
      *

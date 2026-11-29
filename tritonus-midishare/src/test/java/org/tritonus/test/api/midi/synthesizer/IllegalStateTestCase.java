@@ -54,22 +54,16 @@ public class IllegalStateTestCase extends BaseSynthesizerTestCase {
     private static void checkMethod(
             Synthesizer synth, String methodName, boolean exceptionExpected, boolean open) throws Exception {
         try {
-            if ("getMaxPolyphony()".equals(methodName))
-                synth.getMaxPolyphony();
-            else if ("getLatency()".equals(methodName))
-                synth.getLatency();
-            else if ("getChannels()".equals(methodName))
-                synth.getChannels();
-            else if ("getVoiceStatus()".equals(methodName))
-                synth.getVoiceStatus();
-            else if ("getDefaultSoundbank()".equals(methodName))
-                synth.getDefaultSoundbank();
-            else if ("getAvailableInstruments()".equals(methodName))
-                synth.getAvailableInstruments();
-            else if ("getLoadedInstruments()".equals(methodName))
-                synth.getLoadedInstruments();
-            else
-                throw new RuntimeException("unknown method name");
+            switch (methodName) {
+                case "getMaxPolyphony()" -> synth.getMaxPolyphony();
+                case "getLatency()" -> synth.getLatency();
+                case "getChannels()" -> synth.getChannels();
+                case "getVoiceStatus()" -> synth.getVoiceStatus();
+                case "getDefaultSoundbank()" -> synth.getDefaultSoundbank();
+                case "getAvailableInstruments()" -> synth.getAvailableInstruments();
+                case "getLoadedInstruments()" -> synth.getLoadedInstruments();
+                case null, default -> throw new RuntimeException("unknown method name");
+            }
             if (exceptionExpected) {
                 Assertions.fail(constructErrorMessage(synth, methodName, exceptionExpected, open));
             }

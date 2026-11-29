@@ -24,18 +24,18 @@ public class FIR implements Filter {
     /**
      * The length of the filter (number of coefficients).
      */
-    private int length;
+    private final int length;
 
     /**
      * The filter coefficients.
      */
-    private float[] coefficients;
+    private final float[] coefficients;
 
     /**
      * The buffer for past input values. This stores the input values needed for
      * convolution. The buffer is used as a circular buffer.
      */
-    private float[] buffer;
+    private final float[] buffer;
 
     /**
      * The index into buffer. Since buffer is used as a circular buffer,

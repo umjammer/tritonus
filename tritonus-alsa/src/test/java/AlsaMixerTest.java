@@ -6,7 +6,7 @@ public class AlsaMixerTest {
 
     private static boolean showInactiveElements;
 
-    public static void main(String[] args) throws Exception {
+    static void main(String[] args) throws Exception {
         String mixerName = "hw:0";
         if (args.length > 0) {
             mixerName = args[0];

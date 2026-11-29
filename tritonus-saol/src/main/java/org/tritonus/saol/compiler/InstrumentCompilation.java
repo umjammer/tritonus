@@ -92,13 +92,13 @@ public class InstrumentCompilation extends DepthFirstAdapter {
 
     // TODO should be made obsolete by using node attributes
     private boolean opVarDecls;
-    private MemoryClassLoader classLoader = new MemoryClassLoader();
+    private final MemoryClassLoader classLoader = new MemoryClassLoader();
 
     // 0: constructor
     // 1: doIPass()
     // 2: doKPass()
     // 3: doAPass()
-    private InstrumentMethod[] methods;
+    private final InstrumentMethod[] methods;
 
     public InstrumentCompilation(SAOLGlobals saolGlobals, Map<String, Class<AbstractInstrument>> instrumentMap) {
         this.saolGlobals = saolGlobals;

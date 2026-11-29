@@ -9,7 +9,7 @@ public class URLTest {
         URL.setURLStreamHandlerFactory(new CddaURLStreamHandlerFactory());
     }
 
-    public static void main(String[] args) throws Exception {
+    static void main(String[] args) throws Exception {
         String _url = args[0];
         URL url = new URL(_url);
         System.out.println("authority: " + url.getAuthority());

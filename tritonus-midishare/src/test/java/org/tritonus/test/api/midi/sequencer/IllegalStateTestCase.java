@@ -99,82 +99,48 @@ public class IllegalStateTestCase extends BaseSequencerTestCase {
     private static void checkMethod(
             Sequencer seq, String methodName, boolean exceptionExpected, boolean open) throws Exception {
         try {
-            if ("start()".equals(methodName))
-                seq.start();
-            else if ("stop()".equals(methodName))
-                seq.stop();
-            else if ("startRecording()".equals(methodName))
-                seq.startRecording();
-            else if ("stopRecording()".equals(methodName))
-                seq.stopRecording();
-            else if ("setSequence(Sequence)".equals(methodName))
-                seq.setSequence(createSequence());
-            else if ("setSequence(InputStream)".equals(methodName))
-                seq.setSequence(createSequenceInputStream());
-            else if ("getSequence()".equals(methodName))
-                seq.getSequence();
-            else if ("isRunning()".equals(methodName))
-                seq.isRunning();
-            else if ("isRecording()".equals(methodName))
-                seq.isRecording();
-            else if ("recordEnable()".equals(methodName))
-                seq.recordEnable(seq.getSequence().getTracks()[0], -1);
-            else if ("recordDisable()".equals(methodName))
-                seq.recordDisable(seq.getSequence().getTracks()[0]);
-            else if ("getTempoInBPM()".equals(methodName))
-                seq.getTempoInBPM();
-            else if ("setTempoInBPM()".equals(methodName))
-                seq.setTempoInBPM(122);
-            else if ("getTempoInMPQ()".equals(methodName))
-                seq.getTempoInMPQ();
-            else if ("setTempoInMPQ()".equals(methodName))
-                seq.setTempoInMPQ(300000);
-            else if ("setTempoFactor()".equals(methodName))
-                seq.setTempoFactor(2.0F);
-            else if ("getTempoFactor()".equals(methodName))
-                seq.getTempoFactor();
-            else if ("getTickLength()".equals(methodName))
-                seq.getTickLength();
-            else if ("getTickPosition()".equals(methodName))
-                seq.getTickPosition();
-            else if ("setTickPosition()".equals(methodName))
-                seq.setTickPosition(1);
-            else if ("getMicrosecondLength()".equals(methodName))
-                seq.getMicrosecondLength();
-            else if ("getMicrosecondPosition()".equals(methodName))
-                seq.getMicrosecondPosition();
-            else if ("setMicrosecondPosition()".equals(methodName))
-                seq.setMicrosecondPosition(1);
-            else if ("setMasterSyncMode()".equals(methodName))
-                seq.setMasterSyncMode(Sequencer.SyncMode.INTERNAL_CLOCK);
-            else if ("getMasterSyncMode()".equals(methodName))
-                seq.getMasterSyncMode();
-            else if ("getMasterSyncModes()".equals(methodName))
-                seq.getMasterSyncModes();
-            else if ("setSlaveSyncMode()".equals(methodName))
-                seq.setSlaveSyncMode(Sequencer.SyncMode.NO_SYNC);
-            else if ("getSlaveSyncMode()".equals(methodName))
-                seq.getSlaveSyncMode();
-            else if ("getSlaveSyncModes()".equals(methodName))
-                seq.getSlaveSyncModes();
-            else if ("setTrackMute()".equals(methodName))
-                seq.setTrackMute(0, true);
-            else if ("getTrackMute()".equals(methodName))
-                seq.getTrackMute(0);
-            else if ("setTrackSolo()".equals(methodName))
-                seq.setTrackSolo(0, true);
-            else if ("getTrackSolo()".equals(methodName))
-                seq.getTrackSolo(0);
-            else if ("addMetaEventListener()".equals(methodName))
-                seq.addMetaEventListener(new DummyMetaEventListener());
-            else if ("removeMetaEventListener()".equals(methodName))
-                seq.removeMetaEventListener(new DummyMetaEventListener());
-            else if ("addControllerEventListener()".equals(methodName))
-                seq.addControllerEventListener(new DummyControllerEventListener(), new int[] {0});
-            else if ("removeControllerEventListener()".equals(methodName))
-                seq.removeControllerEventListener(new DummyControllerEventListener(), new int[] {0});
-            else
-                throw new RuntimeException("unknown method name");
+            switch (methodName) {
+                case "start()" -> seq.start();
+                case "stop()" -> seq.stop();
+                case "startRecording()" -> seq.startRecording();
+                case "stopRecording()" -> seq.stopRecording();
+                case "setSequence(Sequence)" -> seq.setSequence(createSequence());
+                case "setSequence(InputStream)" -> seq.setSequence(createSequenceInputStream());
+                case "getSequence()" -> seq.getSequence();
+                case "isRunning()" -> seq.isRunning();
+                case "isRecording()" -> seq.isRecording();
+                case "recordEnable()" -> seq.recordEnable(seq.getSequence().getTracks()[0], -1);
+                case "recordDisable()" -> seq.recordDisable(seq.getSequence().getTracks()[0]);
+                case "getTempoInBPM()" -> seq.getTempoInBPM();
+                case "setTempoInBPM()" -> seq.setTempoInBPM(122);
+                case "getTempoInMPQ()" -> seq.getTempoInMPQ();
+                case "setTempoInMPQ()" -> seq.setTempoInMPQ(300000);
+                case "setTempoFactor()" -> seq.setTempoFactor(2.0F);
+                case "getTempoFactor()" -> seq.getTempoFactor();
+                case "getTickLength()" -> seq.getTickLength();
+                case "getTickPosition()" -> seq.getTickPosition();
+                case "setTickPosition()" -> seq.setTickPosition(1);
+                case "getMicrosecondLength()" -> seq.getMicrosecondLength();
+                case "getMicrosecondPosition()" -> seq.getMicrosecondPosition();
+                case "setMicrosecondPosition()" -> seq.setMicrosecondPosition(1);
+                case "setMasterSyncMode()" -> seq.setMasterSyncMode(Sequencer.SyncMode.INTERNAL_CLOCK);
+                case "getMasterSyncMode()" -> seq.getMasterSyncMode();
+                case "getMasterSyncModes()" -> seq.getMasterSyncModes();
+                case "setSlaveSyncMode()" -> seq.setSlaveSyncMode(Sequencer.SyncMode.NO_SYNC);
+                case "getSlaveSyncMode()" -> seq.getSlaveSyncMode();
+                case "getSlaveSyncModes()" -> seq.getSlaveSyncModes();
+                case "setTrackMute()" -> seq.setTrackMute(0, true);
+                case "getTrackMute()" -> seq.getTrackMute(0);
+                case "setTrackSolo()" -> seq.setTrackSolo(0, true);
+                case "getTrackSolo()" -> seq.getTrackSolo(0);
+                case "addMetaEventListener()" -> seq.addMetaEventListener(new DummyMetaEventListener());
+                case "removeMetaEventListener()" -> seq.removeMetaEventListener(new DummyMetaEventListener());
+                case "addControllerEventListener()" ->
+                        seq.addControllerEventListener(new DummyControllerEventListener(), new int[] {0});
+                case "removeControllerEventListener()" ->
+                        seq.removeControllerEventListener(new DummyControllerEventListener(), new int[] {0});
+                case null, default -> throw new RuntimeException("unknown method name");
+            }
             if (exceptionExpected) {
                 Assertions.fail(constructErrorMessage(seq, methodName, exceptionExpected, open));
             }

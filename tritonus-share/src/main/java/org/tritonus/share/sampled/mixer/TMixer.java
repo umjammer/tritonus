@@ -44,8 +44,8 @@ public abstract class TMixer extends TLine implements Mixer {
 
     private static final Logger logger= getLogger("org.tritonus.TraceMixer");
 
-    private static Line.Info[] EMPTY_LINE_INFO_ARRAY = new Line.Info[0];
-    private static Line[] EMPTY_LINE_ARRAY = new Line[0];
+    private static final Line.Info[] EMPTY_LINE_INFO_ARRAY = new Line.Info[0];
+    private static final Line[] EMPTY_LINE_ARRAY = new Line[0];
 
     private final Mixer.Info mixerInfo;
     private Collection<AudioFormat> supportedSourceFormats;

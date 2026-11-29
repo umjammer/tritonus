@@ -397,7 +397,7 @@ public abstract class TAudioFileWriter extends AudioFileWriter {
     }
 
     // $$fb 2000-08-16: added convenience method
-    private AudioFormat convertFormat(AudioFormat format, boolean changeSign, boolean changeEndian) {
+    private static AudioFormat convertFormat(AudioFormat format, boolean changeSign, boolean changeEndian) {
         AudioFormat.Encoding enc = PCM_SIGNED;
         if (format.getEncoding().equals(PCM_UNSIGNED) != changeSign) {
             enc = PCM_UNSIGNED;

@@ -160,12 +160,12 @@ public class CdparanoiaMidLevel implements CddaMidLevel {
         /**
          * Buffer for reading cdda frames.
          */
-        private byte[] data;
+        private final byte[] data;
 
         /**
          * Track number.
          */
-        private int track;
+        private final int track;
 
         public CddaAudioInputStream(String device, int track) {
             super(CDDA_FORMAT, AudioSystem.NOT_SPECIFIED /* getTrackLengthInPcmFrames() */);

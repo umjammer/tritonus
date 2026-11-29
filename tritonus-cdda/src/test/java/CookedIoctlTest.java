@@ -12,7 +12,7 @@ import org.tritonus.lowlevel.cdda.cooked_ioctl.CookedIoctl;
  */
 public class CookedIoctlTest {
 
-    public static void main(String[] args) throws Exception {
+    static void main(String[] args) throws Exception {
         String device = "/dev/cdrom";
         boolean tocOnly = true;
         int _track = 0;

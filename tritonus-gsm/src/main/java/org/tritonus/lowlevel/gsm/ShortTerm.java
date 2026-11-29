@@ -226,7 +226,7 @@ public class ShortTerm {
      * @param k_n     k_end - k_start
      * @param s_index IN/OUT [0..n-1]
      */
-    private void Short_term_analysis_filtering(GsmState S, short[] rp, int k_n, short[] s, int s_index) {
+    private static void Short_term_analysis_filtering(GsmState S, short[] rp, int k_n, short[] s, int s_index) {
         short[] u = S.getU();
         short di, zzz, ui, sav, rpi;
 

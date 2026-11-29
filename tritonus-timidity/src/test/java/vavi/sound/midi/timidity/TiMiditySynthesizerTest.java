@@ -281,7 +281,7 @@ Debug.println("END");
     /**
      * @param args 0: midi
      */
-    public static void main(String[] args) throws Exception {
+    static void main(String[] args) throws Exception {
         TiMiditySynthesizerTest app = new TiMiditySynthesizerTest();
         app.setup();
         app.midi = args[0];

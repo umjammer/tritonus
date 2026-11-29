@@ -86,7 +86,7 @@ public class BaseProviderTestCase {
         assertEquals(getBigEndian(), audioFormat.isBigEndian(), "big endian");
     }
 
-    private ResourceBundle loadResourceBundle(String resourceBasename) {
+    private static ResourceBundle loadResourceBundle(String resourceBasename) {
         ResourceBundle resourceBundle = null;
         try {
             resourceBundle = ResourceBundle.getBundle(resourceBasename);

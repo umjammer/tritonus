@@ -440,7 +440,7 @@ public class JavaSequencer extends TSequencer implements Runnable {
     /**
      * Obtain the index of the event with the closest tick value.
      */
-    private int getTrackPosition(Track track, long tickPosition) {
+    private static int getTrackPosition(Track track, long tickPosition) {
         // check params
         if (track.size() == 0 || tickPosition <= track.get(0).getTick())
             return 0;

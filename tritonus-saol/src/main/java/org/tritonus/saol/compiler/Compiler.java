@@ -165,7 +165,7 @@ public class Compiler {
         return instrumentMap;
     }
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         int action = ACTION_COMPILE_INSTRUMENTS;
         String saolFilename = args[0];
         if (args[0].equals("-d")) {

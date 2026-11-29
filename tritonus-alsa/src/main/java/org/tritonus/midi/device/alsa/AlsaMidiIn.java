@@ -44,24 +44,24 @@ public class AlsaMidiIn extends Thread {
     /**
      * ALSA client used to receive events.
      */
-    private AlsaSeq alsaSeq;
+    private final AlsaSeq alsaSeq;
 
     /**
      * ALSA port number (belonging to the client represented be
      * alsaSeq) used to receive events.
      */
-    private int destPort;
+    private final int destPort;
 
     /**
      * ALSA client number to subscribe to receive events.
      */
-    private int sourceClient;
+    private final int sourceClient;
 
     /**
      * ALSA port number (belonging to sourceClient) to
      * subscribe to receive events.
      */
-    private int sourcePort;
+    private final int sourcePort;
 
     private final AlsaMidiInListener listener;
 

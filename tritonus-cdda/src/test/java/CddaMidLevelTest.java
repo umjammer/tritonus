@@ -36,7 +36,7 @@ import org.tritonus.lowlevel.cdda.CddaUtils;
  */
 public class CddaMidLevelTest {
 
-    public static void main(String[] args) throws Exception {
+    static void main(String[] args) throws Exception {
         boolean tocOnly = true;
         int _track = 0;
         if (args.length < 1) {

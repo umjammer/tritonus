@@ -56,7 +56,7 @@ public class AlsaDataLineMixer extends TMixer {
     private static final int DEFAULT_BUFFER_SIZE = 32768;
 
     /** The name of the sound card this mixer is representing. */
-    private String pcmName;
+    private final String pcmName;
 
     public static String getDeviceNamePrefix() {
         if (TSettings.AlsaUsePlughw) {

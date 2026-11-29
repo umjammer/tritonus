@@ -10,7 +10,7 @@ import javax.sound.midi.SysexMessage;
  */
 public class MidiMessageTest {
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         String type = args[0];
         switch (type) {
         case "base":

@@ -39,11 +39,11 @@ public class DataLineInfoTestCase {
         checkInfo(info, String.class, 0, 123, 456);
     }
 
-    private void checkInfo(DataLine.Info info,
-                           Class<?> expectedLineClass,
-                           int expectedFormatsArrayLength,
-                           int expectedMinBufferSize,
-                           int expectedMaxBufferSize) {
+    private static void checkInfo(DataLine.Info info,
+                                  Class<?> expectedLineClass,
+                                  int expectedFormatsArrayLength,
+                                  int expectedMinBufferSize,
+                                  int expectedMaxBufferSize) {
         assertEquals(expectedLineClass, info.getLineClass(), "lineClass");
         assertEquals(expectedFormatsArrayLength, info.getFormats().length, "AudioFormat array length");
         assertEquals(expectedMinBufferSize, info.getMinBufferSize(), "min buffer size");

@@ -107,11 +107,11 @@ public class Lame {
     // suggested maximum buffer size for an mpeg frame
     private static final int DEFAULT_PCM_BUFFER_SIZE = 2048 * 16;
 
-    private static int DEFAULT_QUALITY = QUALITY_MIDDLE;
-    private static int DEFAULT_BITRATE = BITRATE_AUTO;
-    private static int DEFAULT_CHANNEL_MODE = CHANNEL_MODE_AUTO;
+    private static final int DEFAULT_QUALITY = QUALITY_MIDDLE;
+    private static final int DEFAULT_BITRATE = BITRATE_AUTO;
+    private static final int DEFAULT_CHANNEL_MODE = CHANNEL_MODE_AUTO;
     // in VBR mode, bitrate is ignored.
-    private static boolean DEFAULT_VBR = false;
+    private static final boolean DEFAULT_VBR = false;
 
     public static final int OUT_OF_MEMORY = -300;
     public static final int NOT_INITIALIZED = -301;
@@ -654,7 +654,7 @@ logger.log(TRACE, "   Encoding %d frames into buffer of size %d bytes.".formatte
 
     private boolean getBooleanProperty(String name, boolean def) {
         String propertyName = PROPERTY_PREFIX + name;
-        String value = def ? "true" : "false";
+        String value = Boolean.toString(def);
         try {
             String s = System.getProperty(propertyName);
             if (s != null && !s.isEmpty()) {

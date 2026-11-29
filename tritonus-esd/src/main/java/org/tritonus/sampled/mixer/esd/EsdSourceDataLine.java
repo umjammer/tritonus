@@ -225,7 +225,7 @@ public class EsdSourceDataLine extends TBaseDataLine implements SourceDataLine {
     /**
      *
      */
-    private void setGainImpl() {
+    private static void setGainImpl() {
         logger.log(Level.TRACE, "called: ");
 
 //        float leftDb = gain + pan * 15.0F;

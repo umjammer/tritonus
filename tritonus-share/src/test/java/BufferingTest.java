@@ -26,7 +26,7 @@ import java.io.FileInputStream;
 
 public class BufferingTest {
 
-    public static void main(String[] args) throws Exception {
+    static void main(String[] args) throws Exception {
 //        byte[] data = new byte[] {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
 //        ByteArrayInputStream bais = new ByteArrayInputStream(data);
 //        System.out.println(bais.markSupported());
