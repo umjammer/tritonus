@@ -74,6 +74,12 @@ public class TiMiditySynthesizer extends TDirectSynthesizer implements Synthesiz
 
     private volatile float gain = 1f;
 
+    /**
+     * universal sysex master volume (0.0 ~ 1.0), applied in java.
+     * kept across gm/gs/xg resets, timidity resets its own master volume on them.
+     */
+    private volatile float masterVolume = 1f;
+
     private SourceDataLine line;
 
     private Thread renderer;
@@ -105,6 +111,11 @@ public class TiMiditySynthesizer extends TDirectSynthesizer implements Synthesiz
 
     public float getGain() {
         return gain;
+    }
+
+    /** @return master volume set by the universal sysex (F0 7F 7F 04 01 ll mm F7), 0.0 ~ 1.0 */
+    public float getMasterVolume() {
+        return masterVolume;
     }
 
     /** @return output format, valid after open */
@@ -187,7 +198,7 @@ public class TiMiditySynthesizer extends TDirectSynthesizer implements Synthesiz
         int r = TiMidity.render(segment, frames);
         if (r <= 0) return r;
         int bytes = r * FRAME_SIZE;
-        float g = gain;
+        float g = gain * masterVolume;
         if (g == 1f) {
             MemorySegment.copy(segment, ValueLayout.JAVA_BYTE, 0, buf, 0, bytes);
         } else {
@@ -243,6 +254,7 @@ public class TiMiditySynthesizer extends TDirectSynthesizer implements Synthesiz
         }
         TiMidity.close();
         nativeInUse.set(false);
+        masterVolume = 1f;
         for (TiMidityMidiChannel channel : channels) {
             channel.clear();
         }
@@ -264,11 +276,19 @@ public class TiMiditySynthesizer extends TDirectSynthesizer implements Synthesiz
             TiMidity.sendShort(shortMessage.getStatus(), shortMessage.getData1(), shortMessage.getData2());
         } else if (message instanceof SysexMessage sysexMessage) {
             byte[] data = sysexMessage.getMessage();
-            if (data.length > 0 && (data[0] & 0xff) == SysexMessage.SYSTEM_EXCLUSIVE) {
+            if (isMasterVolume(data)) {
+                masterVolume = ((data[5] & 0x7f) | ((data[6] & 0x7f) << 7)) / 16383f;
+            } else if (data.length > 0 && (data[0] & 0xff) == SysexMessage.SYSTEM_EXCLUSIVE) {
                 TiMidity.sendSysex(data);
             }
         }
         // meta messages are ignored
+    }
+
+    /** universal realtime master volume for all devices: F0 7F 7F 04 01 ll mm F7 */
+    private static boolean isMasterVolume(byte[] data) {
+        return data.length >= 7 && (data[0] & 0xff) == 0xf0 && data[1] == 0x7f && data[2] == 0x7f &&
+                data[3] == 0x04 && data[4] == 0x01;
     }
 
     /** sends all notes off and resets controllers */

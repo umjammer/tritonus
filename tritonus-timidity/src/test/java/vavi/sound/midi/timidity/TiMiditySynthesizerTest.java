@@ -52,11 +52,21 @@ class TiMiditySynthesizerTest {
         return Files.exists(Path.of("local.properties"));
     }
 
+    static {
+        System.setProperty("javax.sound.midi.Synthesizer", "#Tritonus TiMidity++ Synthesizer");
+    }
+
     @Property(name = "test.midi")
     String midi = "../tritonus-midishare/src/test/resources/sounds/trippygaia1.mid";
 
     @Property(name = "vavi.test.volume.midi")
     float volume = 0.2f;
+
+    @Property(name = "tritonus.timidity.defaultsoundbank")
+    String soundBank;
+
+    @Property(name = "timidity.library.path")
+    String libraryPath;
 
     static boolean onIde = System.getProperty("vavi.test", "").equals("ide");
     static long time = onIde ? 1000 * 1000 : 10 * 1000;
@@ -65,12 +75,16 @@ class TiMiditySynthesizerTest {
     void setup() throws Exception {
         if (localPropertiesExists()) {
             PropsEntity.Util.bind(this);
+
+            if (libraryPath != null) System.setProperty("java.library.path", libraryPath);
+            // TiMiditySynthesizer#open reads the system property
+            if (soundBank != null) System.setProperty("tritonus.timidity.defaultsoundbank", soundBank);
         }
-        String sf = System.getProperty("tritonus.timidity.defaultsoundbank");
+
         String cfg = System.getProperty("tritonus.timidity.cfg");
-        assumeTrue((sf != null && Files.exists(Path.of(sf))) || (cfg != null && Files.exists(Path.of(cfg))),
+        assumeTrue((soundBank != null && Files.exists(Path.of(soundBank))) || (cfg != null && Files.exists(Path.of(cfg))),
                 "set 'tritonus.timidity.defaultsoundbank' or 'tritonus.timidity.cfg'");
-Debug.println("soundfont: " + sf + ", cfg: " + cfg);
+Debug.println("soundfont: " + soundBank + ", cfg: " + cfg);
     }
 
     static TiMiditySynthesizer newSynthesizer() {
@@ -164,6 +178,48 @@ Debug.println("drum energy: " + drum);
         }
     }
 
+    /** renders a note and returns its energy */
+    static double noteEnergy(TiMiditySynthesizer synthesizer, Receiver receiver) throws Exception {
+        byte[] buf = new byte[4410 * 4];
+        receiver.send(new ShortMessage(ShortMessage.NOTE_ON, 0, 60, 100), -1);
+        double e = 0;
+        for (int i = 0; i < 5; i++) {
+            int n = synthesizer.render(buf, 4410);
+            e += energy(buf, n);
+        }
+        receiver.send(new ShortMessage(ShortMessage.NOTE_OFF, 0, 60, 0), -1);
+        for (int i = 0; i < 40; i++) {
+            synthesizer.render(buf, 4410);
+        }
+        return e;
+    }
+
+    @Test
+    void testMasterVolume() throws Exception {
+        TiMiditySynthesizer synthesizer = newSynthesizer();
+        synthesizer.setLineEnabled(false);
+        synthesizer.open();
+        try {
+            Receiver receiver = synthesizer.getReceiver();
+            double full = noteEnergy(synthesizer, receiver);
+
+            volume(receiver, 0.1f);
+            assertEquals(0.1f, synthesizer.getMasterVolume(), 0.001f);
+            double low = noteEnergy(synthesizer, receiver);
+Debug.println("master volume: full: " + full + ", 0.1: " + low);
+            assertTrue(low < full / 50, "master volume");
+
+            // gm system on and gs reset (as midi files do) must not reset the master volume
+            receiver.send(new javax.sound.midi.SysexMessage(new byte[] {(byte) 0xf0, 0x7e, 0x7f, 0x09, 0x01, (byte) 0xf7}, 6), -1);
+            receiver.send(new javax.sound.midi.SysexMessage(new byte[] {(byte) 0xf0, 0x41, 0x10, 0x42, 0x12, 0x40, 0x00, 0x7f, 0x00, 0x41, (byte) 0xf7}, 11), -1);
+            double afterReset = noteEnergy(synthesizer, receiver);
+Debug.println("master volume after reset: " + afterReset);
+            assertTrue(afterReset < full / 50, "master volume after reset");
+        } finally {
+            synthesizer.close();
+        }
+    }
+
     @Test
     void testSingleInstance() throws Exception {
         TiMiditySynthesizer s1 = newSynthesizer();
@@ -196,6 +252,7 @@ Debug.println("midi: " + midi);
         Sequence sequence = MidiSystem.getSequence(Path.of(midi).toFile());
 
         Synthesizer synthesizer = MidiSystem.getSynthesizer();
+        assertInstanceOf(TiMiditySynthesizer.class, synthesizer);
         synthesizer.open();
 Debug.println("synthesizer: " + synthesizer);
 
