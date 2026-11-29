@@ -232,10 +232,10 @@ public class BufferTest {
         // Testing read past end (LSb)
         r.readInit(new byte[8], 8);
         for (i = 0; i < 64; i++) {
-            assertEquals(r.read(1), 0, "failed; got -1 prematurely.");
+            assertEquals(0, r.read(1), "failed; got -1 prematurely.");
         }
-        assertEquals(r.look(1), -1, "failed; lookahead past end without -1.");
-        assertEquals(r.read(1), -1, "failed; read past end without -1.");
+        assertEquals(-1, r.look(1), "failed; lookahead past end without -1.");
+        assertEquals(-1, r.read(1), "failed; read past end without -1.");
         r.readInit(new byte[8], 8);
         assertEquals(0, r.read(30), "failed 2; got -1 prematurely.");
         assertEquals(0, r.read(16), "failed 2; got -1 prematurely.");

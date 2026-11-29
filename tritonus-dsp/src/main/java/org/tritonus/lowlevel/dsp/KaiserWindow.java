@@ -24,7 +24,7 @@ public class KaiserWindow implements FIRWindow {
     /**
      * The alpha parameter of the Kaiser window.
      */
-    private double alpha;
+    private final double alpha;
 
     /**
      * Constructor taking alpha.

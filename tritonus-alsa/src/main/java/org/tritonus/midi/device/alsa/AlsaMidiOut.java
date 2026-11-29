@@ -124,14 +124,11 @@ public class AlsaMidiOut {
     public synchronized void enqueueMessage(MidiMessage event, long tick) {
         logger.log(Level.TRACE, "begin");
 
-        if (event instanceof ShortMessage) {
-            enqueueShortMessage((ShortMessage) event, tick);
-        } else if (event instanceof SysexMessage) {
-            enqueueSysexMessage((SysexMessage) event, tick);
-        } else if (event instanceof MetaMessage && getHandleMetaMessages()) {
-            enqueueMetaMessage((MetaMessage) event, tick);
-        } else {
-            // Ignore it.
+        switch (event) {
+            case ShortMessage shortMessage -> enqueueShortMessage(shortMessage, tick);
+            case SysexMessage sysexMessage -> enqueueSysexMessage(sysexMessage, tick);
+            case MetaMessage metaMessage when getHandleMetaMessages() -> enqueueMetaMessage(metaMessage, tick);
+            case null, default -> {} // Ignore it.
         }
 
         logger.log(Level.TRACE, "end");

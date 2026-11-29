@@ -196,17 +196,17 @@ public class VorbisFormatConversionProvider extends TEncodingFormatConversionPro
          */
         private static final int READ = 1024;
 
-        private AudioInputStream decodedStream;
-        private byte[] readbuffer;
+        private final AudioInputStream decodedStream;
+        private final byte[] readbuffer;
 
-        private StreamState streamState;
-        private Page page;
-        private Packet packet;
+        private final StreamState streamState;
+        private final Page page;
+        private final Packet packet;
 
-        private Info info;
-        private Comment comment;
-        private DspState dspState;
-        private Block block;
+        private final Info info;
+        private final Comment comment;
+        private final DspState dspState;
+        private final Block block;
 
         private boolean eos = false;
 

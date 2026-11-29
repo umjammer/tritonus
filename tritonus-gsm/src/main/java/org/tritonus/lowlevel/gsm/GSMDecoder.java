@@ -447,8 +447,8 @@ public final class GSMDecoder {
     // }
     // }
 
-    private void APCMInverseQuantization(int[] xMc, int xMcOffset,
-                                         int exp, int mant, int[] xMp) {
+    private static void APCMInverseQuantization(int[] xMc, int xMcOffset,
+                                                int exp, int mant, int[] xMp) {
         int i, p;
         int temp, temp1, temp2, temp3;
 

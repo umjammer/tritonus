@@ -114,11 +114,11 @@ public class TempoTestCase extends BaseSequencerTestCase {
         }
     }
 
-    private void checkTempoValues(String messagePrefix,
-                                  Sequencer seq,
-                                  float expectedMPQ,
-                                  float expectedBPM,
-                                  float expectedFactor) {
+    private static void checkTempoValues(String messagePrefix,
+                                         Sequencer seq,
+                                         float expectedMPQ,
+                                         float expectedBPM,
+                                         float expectedFactor) {
         assertEquals(expectedMPQ, seq.getTempoInMPQ(), DELTA, messagePrefix + " tempo in MPQ");
         assertEquals(expectedBPM, seq.getTempoInBPM(), DELTA, messagePrefix + " tempo in BPM");
         assertEquals(expectedFactor, seq.getTempoFactor(), DELTA, messagePrefix + " tempo factor");

@@ -31,7 +31,7 @@ public class AmplitudeAudioInputStream extends FloatAudioInputStream {
     /**
      * The processor that does the work.
      */
-    private AmplitudeProcessor processor;
+    private final AmplitudeProcessor processor;
 
     public AmplitudeAudioInputStream(AudioInputStream sourceStream) {
         this(sourceStream, sourceStream.getFormat());

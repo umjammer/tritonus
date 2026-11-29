@@ -274,7 +274,7 @@ public class FramingTest {
     private static int sequence = 0;
     private static int lastno = 0;
 
-    private void checkpacket(Packet op, int len, int no, int pos) {
+    private static void checkpacket(Packet op, int len, int no, int pos) {
         assertEquals(len, op.packetByte.length, "incorrect packet length!");
         assertEquals(pos, op.granulePos, "incorrect packet position!");
         // packet number just follows sequence/gap; adjust the input number

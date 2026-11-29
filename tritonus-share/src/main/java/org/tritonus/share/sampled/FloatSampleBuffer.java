@@ -593,7 +593,7 @@ public class FloatSampleBuffer {
         makeSilence(getChannel(channel), offset, count);
     }
 
-    private void makeSilence(float[] samples, int offset, int count) {
+    private static void makeSilence(float[] samples, int offset, int count) {
         count += offset;
         for (int i = offset; i < count; i++) {
             samples[i] = 0.0f;

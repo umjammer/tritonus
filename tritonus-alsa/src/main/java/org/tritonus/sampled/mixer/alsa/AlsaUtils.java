@@ -27,7 +27,7 @@ import org.tritonus.share.sampled.AudioFormats;
 
 public class AlsaUtils {
 
-    private static AudioFormat[] formatTable = new AudioFormat[32];
+    private static final AudioFormat[] formatTable = new AudioFormat[32];
 
     static {
         formatTable[AlsaPcm.SND_PCM_FORMAT_S8] = new AudioFormat(

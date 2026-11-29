@@ -233,7 +233,7 @@ public class PCM2PCMConversionProvider extends TSimpleFormatConversionProvider {
         return res;
     }
 
-    private int getFormatType(AudioFormat af) {
+    private static int getFormatType(AudioFormat af) {
         int result = 0;
         AudioFormat.Encoding encoding = af.getEncoding();
         boolean bigEndian = af.isBigEndian();

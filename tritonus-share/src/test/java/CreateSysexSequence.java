@@ -37,7 +37,7 @@ import javax.sound.midi.Track;
  */
 public class CreateSysexSequence {
 
-    public static void main(String[] args) throws IOException, InvalidMidiDataException {
+    static void main(String[] args) throws IOException, InvalidMidiDataException {
         if (args.length != 1) {
             out("usage:");
             out("java CreateSysexSequence <midifile>");

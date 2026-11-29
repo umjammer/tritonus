@@ -29,7 +29,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  */
 public abstract class BaseDataOutputStreamTestCase {
 
-    private boolean seekable;
+    private final boolean seekable;
 
     protected BaseDataOutputStreamTestCase(boolean seekable) {
         this.seekable = seekable;

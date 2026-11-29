@@ -603,8 +603,8 @@ public abstract class AbstractFormatConversionProviderTest {
      * @throws AssertionFailedError if the AudioFormat or the frame length of the
      *                              AudioInputStream do not match the expected values
      */
-    private void checkAudioInputStream(AudioInputStream actualAudioInputStream,
-                                       AudioFormat expectedAudioFormat, long expectedFrameLength) {
+    private static void checkAudioInputStream(AudioInputStream actualAudioInputStream,
+                                              AudioFormat expectedAudioFormat, long expectedFrameLength) {
         assertTrue(expectedAudioFormat.matches(actualAudioInputStream.getFormat()), "AudioInputStream.getFormat()");
         assertEquals(expectedFrameLength, actualAudioInputStream.getFrameLength(), "AudioInputStream.getFrameLength()");
     }

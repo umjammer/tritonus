@@ -404,7 +404,7 @@ public class VorbisDecoder {
         Debug.print("Done.\n");
     }
 
-    public static void main(String[] args) throws IOException {
+    static void main(String[] args) throws IOException {
         Path wav = Path.of(args[0]);
         Path ogg = Path.of(args[1]);
         if (!Files.exists(ogg.getParent())) {

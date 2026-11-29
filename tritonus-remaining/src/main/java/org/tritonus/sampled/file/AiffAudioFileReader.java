@@ -51,14 +51,14 @@ public class AiffAudioFileReader extends TAudioFileReader {
         super(READ_LIMIT);
     }
 
-    private void skipChunk(DataInputStream dataInputStream, int chunkLength, int chunkRead) throws IOException {
+    private static void skipChunk(DataInputStream dataInputStream, int chunkLength, int chunkRead) throws IOException {
         chunkLength -= chunkRead;
         if (chunkLength > 0) {
             dataInputStream.skip(chunkLength + (chunkLength % 2));
         }
     }
 
-    private AudioFormat readCommChunk(DataInputStream dataInputStream, int chunkLength)
+    private static AudioFormat readCommChunk(DataInputStream dataInputStream, int chunkLength)
             throws IOException, UnsupportedAudioFileException {
 
         int numChannels = dataInputStream.readShort();
@@ -120,7 +120,7 @@ public class AiffAudioFileReader extends TAudioFileReader {
         return format;
     }
 
-    private void readVerChunk(DataInputStream dataInputStream, int chunkLength)
+    private static void readVerChunk(DataInputStream dataInputStream, int chunkLength)
             throws IOException, UnsupportedAudioFileException {
         if (chunkLength < 4) {
             throw new UnsupportedAudioFileException("Corrput AIFF file: FVER chunk too small.");

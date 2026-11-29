@@ -42,7 +42,7 @@ public class Main {
     /**
      * @param args 0: saol, 1: sasl, 2: out
      */
-    public static void main(String[] args) throws Exception {
+    static void main(String[] args) throws Exception {
         File saolFile = new File(args[0]);
         File saslFile = new File(args[1]);
         File outputFile = new File(args[2]);

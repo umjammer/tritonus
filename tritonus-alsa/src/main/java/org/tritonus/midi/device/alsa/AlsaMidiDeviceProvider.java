@@ -18,7 +18,6 @@
 package org.tritonus.midi.device.alsa;
 
 import java.lang.System.Logger;
-import java.lang.System.Logger.Level;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -102,7 +101,7 @@ public class AlsaMidiDeviceProvider extends MidiDeviceProvider {
         return returnedDevice;
     }
 
-    private void scanPorts() {
+    private static void scanPorts() {
         logger.log(TRACE, "begin");
 
         Iterator<?> clients = alsaSeq.getClientInfos();
@@ -121,7 +120,7 @@ public class AlsaMidiDeviceProvider extends MidiDeviceProvider {
         logger.log(TRACE, "end");
     }
 
-    private void handlePort(AlsaSeqClientInfo clientInfo, AlsaSeqPortInfo portInfo) {
+    private static void handlePort(AlsaSeqClientInfo clientInfo, AlsaSeqPortInfo portInfo) {
         int client = clientInfo.getClient();
         int port = portInfo.getPort();
         int type = portInfo.getType();

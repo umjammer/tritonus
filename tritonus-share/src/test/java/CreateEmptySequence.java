@@ -30,7 +30,7 @@ import javax.sound.midi.Track;
  */
 public class CreateEmptySequence {
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         if (args.length != 4) {
             out("usage:");
             out("java CreateEmptySequence <duration> <tempo_in_MPQ> <resolution> <midifile>");

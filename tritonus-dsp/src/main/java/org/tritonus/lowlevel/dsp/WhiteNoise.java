@@ -21,7 +21,7 @@ import java.util.Random;
 
 public class WhiteNoise implements Source {
 
-    private Random random;
+    private final Random random;
 
     public WhiteNoise() {
         this(new Random());

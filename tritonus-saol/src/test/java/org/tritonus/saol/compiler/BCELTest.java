@@ -40,7 +40,7 @@ import org.apache.bcel.generic.Type;
  */
 public class BCELTest {
 
-    public static void main(String[] args) throws Exception {
+    static void main(String[] args) throws Exception {
         String className = "tone";
         ClassGen classGen = new ClassGen(className,
                 "AbstractInstrument",

@@ -48,8 +48,8 @@ import static org.junit.jupiter.api.Assertions.fail;
  */
 public class VorbisSilenceTest {
 
-    private File _sourceFileOgg = new File("src/test/resources/" + "sounds/testsilence.ogg");
-    private File _destFileWav = new File("src/test/resources/" + "sounds/testsilenceout.wav");
+    private final File _sourceFileOgg = new File("src/test/resources/" + "sounds/testsilence.ogg");
+    private final File _destFileWav = new File("src/test/resources/" + "sounds/testsilenceout.wav");
 
     @BeforeEach
     protected void setUp() {

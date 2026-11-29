@@ -302,7 +302,7 @@ public class VorbisEncoder {
     /**
      * @param args 0: , 1:
      */
-    public static void main(String[] args) throws Exception {
+    static void main(String[] args) throws Exception {
         Path in = Path.of(args[0]);
         Path out = Path.of(args[1]);
         if (!Files.exists(out.getParent())) {

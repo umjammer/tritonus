@@ -72,7 +72,7 @@ class TestEncoder {
     /**
      * @param args none
      */
-    public static void main(String[] args) throws Exception {
+    static void main(String[] args) throws Exception {
         for (AudioFileFormat.Type type : AudioSystem.getAudioFileTypes()) {
             System.err.println(type);
         }

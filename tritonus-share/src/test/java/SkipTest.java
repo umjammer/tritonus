@@ -35,7 +35,7 @@ public class SkipTest {
     private static final int LOAD_METHOD_FILE = 2;
     private static final int LOAD_METHOD_URL = 3;
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         if (args.length == 0) {
             printUsageAndExit();
         }
